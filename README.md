@@ -10,13 +10,18 @@ The primary objective of **Get Next Line** is to code a function that reads a si
 The functions works as expected both when reading a ile and when reading from the standard input.
 
 This project introduces foundational systems-level concepts in C programming:
+
 • **Static variables** and their persistence in memory across function lifecycles.
+
 • **Dynamic memory allocation** (`malloc`, `free`) paired with strict memory leak prevention and edge-case management.
+
 • High-performance I/O operations using a dynamic, compile-time configurable buffer size (`BUFFER_SIZE`).
 
 ### Bonus Implementation
 This repository features the bonus implementation that meets the following constraints:
+
 •  **Single Static Variable:** All persistent states across execution lifecycles are managed using exactly *one* static variable.
+
 •  **Multiple File Descriptors:** The function can handle concurrent interleaved reading from multiple files. For instance, you can safely fetch a line from `fd 3`, switch to `fd 4`, call `fd 5`, and then return back to `fd 3` without losing track of the respective pointers, messing up reading positions, or leaking cross-contamination data.
 
 ## Algorithm & Data Structure Justification
@@ -40,8 +45,11 @@ The core challenge is handling situations where the `read()` call fetches more d
 ### Step-by-Step Logic
 
 1-  **Retrieval (`ft_get_node`):** The function searches the static linked list for a node matching the current `fd`. If found, it is reused; if not, a new node is dynamically allocated and pushed to the front.
+
 2-  **Buffering (`ft_read_to_stash`):** The function reads chunks of `BUFFER_SIZE` into a temporary buffer and joins them with the node's existing `stash` string until a newline (`\n`) is found or EOF is reached.
+
 3-  **Extraction (`ft_extract_line`):** Once a boundary is located, the line up to `\n` is extracted to be returned. The remaining characters after the newline are re-saved into the node's `stash` pointer.
+
 4-  **Node Deletion (`ft_remove`):** If an `fd` reaches EOF or encounters a reading error, its node is completely freed and removed from the list to prevent memory leaks and dangling pointers.
 
 ## Instructions
@@ -67,7 +75,7 @@ cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line.c get_next_line_utils.c
 cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line_bonus.c get_next_line_utils_bonus.c main_bonus.c -o gnl_bonus
 ```
 ### Usage & Examples
-To use `get_next_line` in your code, include the header and compile your source files alongside the GNL implementation. Below is a practical example of how to test the function with multiple files concurrently (Bonus capability).
+To use `get_next_line` in your code, include the header and compile your source files alongside the GNL implementation. Below is a practical example of how to test the function with multiple files concurrently (bonus capability).
 
 #### Example Code (`main.c`)
 
@@ -126,19 +134,30 @@ Runing the executable
 Expected Output
 
 --- READING FILE: test.txt ---
+
 Line 01: Hello from the first line!
+
+
 Line 02: Hey, this is line two
+
+
 Line 03: Success, you've reached the end!
+
+
 --- END OF FILE ---
 
 ## Resources
 
 ### References
 • [Acelera Notion] - (https://rodsmade.notion.site/Acelera-Get_next_line-4902aab835ef4b86a7c55d82cc5c19ec)
+
 • [Geeks for Geeks] - Read Command - (https://www.geeksforgeeks.org/linux-unix/read-command-in-linux-with-examples/)
+
 • [Geeks for Geeks] - Static Variables - (https://www.geeksforgeeks.org/c/static-variables-in-c/)
 
 ### AI Usage
 • **Bug Detection & Edge-Case Brainstorming:** Assisted in identifying potential memory leaks and edge cases.
+
 • **Architecture Validation:** Used to validate the conceptual logic of managing multiple file descriptors using a single static pointer to a linked list structure.
+
 • **Documentation & Technical Writing:** Assisted in structuring, formatting, and refining this `README.md` file, ensuring clear technical prose and a professional presentation.
